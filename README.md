@@ -7,7 +7,8 @@ A templating system for creating data science projects and applications. This pr
 ### Template Management
 - **Template Registry**: Register and manage multiple project templates
 - **Jinja2 Integration**: Powerful templating with variable substitution and logic
-- **Template Groups**: Organize templates by category (e.g., monorepo, microservice, notebook)
+- **Template Groups**: Organize templates by category (e.g., monorepo, package)
+- **Project Classification**: Built-in classification system distinguishing between monorepo and package templates
 - **Custom Hooks**: Extensible system for pre/post template rendering actions
 - **Interactive Prompts**: User-friendly question system for template configuration
 
@@ -30,8 +31,8 @@ ds-templater/
 ├── tests/             # Test suite
 ├── LICENSE            # MIT License
 ├── pyproject.toml     # Project configuration
-├── uv.lock           # Dependency lock file
-└── README.md         # This file
+├── uv.lock
+└── README.md
 ```
 
 
@@ -41,6 +42,9 @@ The **Template Registry** is the central hub for managing templates. It provides
 - **Template Discovery**: Automatically scans directories for `template_config.py` files
 - **Template Registration**: Manually register templates or load them from file paths
 - **Template Organization**: Group templates by categories (monorepo, package, etc.)
+- **Project Classification**: Built-in classification system that automatically categorizes templates into:
+  - **Monorepo**: Templates for multi-package repositories with shared dependencies and tooling
+  - **Package**: Templates for single-package projects with focused functionality
 - **Default Template Management**: Set and retrieve default templates for each group
 - **Template Lookup**: Find templates by name, location, or group
 
@@ -54,10 +58,14 @@ registry.discover_templates()
 
 # Get templates by group
 monorepo_templates = registry.get_templates(group="monorepo")
+package_templates = registry.get_templates(group="package")
 
 # Set default template for a group
 registry.set_default_template("monorepo", "my-monorepo-template")
+registry.set_default_template("package", "my-package-template")
 ```
+
+**Note**: The CLI automatically sets up default templates for both `monorepo` and `package` groups during initialization, making it easy to quickly access the most commonly used templates for each project type.
 
 ### 2. Config (`config.py`)
 The **Configuration System** defines the structure and behavior of templates through:
