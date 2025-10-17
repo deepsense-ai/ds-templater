@@ -112,7 +112,7 @@ class TemplateRenderer:
                     template_content = f.read()
 
                 # Render template with context
-                env = jinja2.Environment(autoescape=False)  # noqa: S701
+                env = jinja2.Environment(autoescape=False, keep_trailing_newline=True)  # noqa: S701
                 env.filters["slugify"] = slugify
                 template = env.from_string(template_content)
                 rendered_content = template.render(**context)
@@ -157,7 +157,7 @@ class TemplateRenderer:
 
                 # Process path parts for Jinja templating (for directory names)
                 path_parts = []
-                env = jinja2.Environment(autoescape=False)  # noqa: S701
+                env = jinja2.Environment(autoescape=False, keep_trailing_newline=True)  # noqa: S701
                 env.filters["slugify"] = slugify
                 for part in pathlib.Path(rel_path).parts:
                     if "{{" in part and "}}" in part:
